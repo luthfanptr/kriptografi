@@ -1,7 +1,3 @@
-"""
-DES Encryption/Decryption Implementation
-"""
-
 import time
 from Crypto.Cipher import DES
 from Crypto.Util.Padding import pad, unpad
@@ -31,13 +27,6 @@ class DESEncryptor:
     
     "Proses Enkripsi"
     def encrypt(self, plaintext, key, iv=None):
-        """
-        Enkripsi teks dengan DES
-        :param plaintext: Teks yang akan dienkripsi
-        :param key: Kunci (8 karakter/bytes)
-        :param iv: Initialization Vector (untuk CBC)
-        :return: Ciphertext dalam base64
-        """
         try:
             start_time = time.time()
             
@@ -77,13 +66,6 @@ class DESEncryptor:
     
     "Proses dekripsi"
     def decrypt(self, ciphertext, key, iv=None):
-        """
-        Dekripsi teks dengan DES
-        :param ciphertext: Ciphertext dalam base64
-        :param key: Kunci (8 karakter/bytes)
-        :param iv: Initialization Vector (untuk CBC)
-        :return: Plaintext asli
-        """
         try:
             start_time = time.time()
             
@@ -119,13 +101,7 @@ class DESEncryptor:
             return None, 0
     
     def run_test(self, plaintext, key, iv=None, iterations=10):
-        """
-        Jalankan pengujian berulang
-        :param plaintext: Teks yang akan dienkripsi
-        :param key: Kunci DES
-        :param iv: Initialization Vector
-        :param iterations: Jumlah pengujian
-        """
+        # Menjalankan iterasi sebanyak 10x
         print(f"\n{'='*50}")
         print(f"MODE: {self.mode}")
         print(f"Plaintext: {plaintext}")
@@ -166,7 +142,7 @@ class DESEncryptor:
         self.display_statistics()
     
     def display_statistics(self):
-        """Tampilkan statistik hasil pengujian"""
+        # Tampilkan statistik hasil pengujian
         if not self.results:
             return
         
@@ -193,7 +169,7 @@ class DESEncryptor:
         print(f"{'='*50}")
 
 def main():
-    """Fungsi utama untuk menjalankan program"""
+    # Fungsi utama untuk menjalankan program"
     print("IMPLEMENTASI ENKRIPSI-DEKRIPSI DES")
     print("="*50)
     
